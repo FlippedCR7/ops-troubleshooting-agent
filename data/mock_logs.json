@@ -1,0 +1,17 @@
+{
+  "order-service": [
+    "2026-09-14 09:10:01 INFO order request received",
+    "2026-09-14 09:10:03 WARN response time exceeded 1500ms",
+    "2026-09-14 09:10:05 ERROR java.lang.OutOfMemoryError: Java heap space",
+    "2026-09-14 09:10:06 ERROR Full GC overhead limit exceeded"
+  ],
+  "payment-service": [
+    "2026-09-14 09:11:01 INFO payment request received",
+    "2026-09-14 09:11:02 INFO payment completed successfully"
+  ],
+  "user-service": [
+    "2026-09-14 09:12:01 INFO user request received",
+    "2026-09-14 09:12:04 WARN CPU usage is high",
+    "2026-09-14 09:12:06 ERROR request timeout after 30 seconds"
+  ]
+}

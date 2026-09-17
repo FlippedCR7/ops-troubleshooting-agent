@@ -1,0 +1,110 @@
+[
+  {
+    "id": "INC-001",
+    "title": "JVM OutOfMemoryError accompanied by Full GC",
+    "service": "catalog-service",
+    "category": "JVM memory",
+    "symptoms": [
+      "OutOfMemoryError in application logs",
+      "Repeated Full GC with long pause times",
+      "Request latency increased before restart"
+    ],
+    "root_cause": "An unbounded in-memory cache exhausted the JVM heap.",
+    "resolution": [
+      "Added a maximum cache size and expiration policy",
+      "Restarted the affected instance after preserving diagnostics",
+      "Added heap usage and GC pause alerts"
+    ],
+    "keywords": ["oom", "outofmemoryerror", "full gc", "jvm", "heap", "memory"]
+  },
+  {
+    "id": "INC-002",
+    "title": "Database connection pool exhausted",
+    "service": "order-service",
+    "category": "Database connection",
+    "symptoms": [
+      "Requests waiting for a database connection",
+      "Connection acquisition timeout",
+      "Connection pool usage reached its configured maximum"
+    ],
+    "root_cause": "A code path held database connections longer than expected during a traffic spike.",
+    "resolution": [
+      "Fixed the connection lifecycle in the affected code path",
+      "Added connection acquisition metrics",
+      "Reviewed the pool size against expected concurrency"
+    ],
+    "keywords": ["database", "connection pool", "pool exhausted", "connection timeout"]
+  },
+  {
+    "id": "INC-003",
+    "title": "Database slow query increased API latency",
+    "service": "report-service",
+    "category": "Database performance",
+    "symptoms": [
+      "Database query latency increased",
+      "API response time was high",
+      "Slow query log contained a full table scan"
+    ],
+    "root_cause": "A reporting query was missing an index for its primary filter columns.",
+    "resolution": [
+      "Added a suitable composite index",
+      "Reduced the query result range",
+      "Added slow query monitoring"
+    ],
+    "keywords": ["database", "slow query", "sql", "latency", "index"]
+  },
+  {
+    "id": "INC-004",
+    "title": "CPU high load caused response degradation",
+    "service": "pricing-service",
+    "category": "System CPU",
+    "symptoms": [
+      "CPU usage remained above 90 percent",
+      "Request queue length increased",
+      "Service response time degraded"
+    ],
+    "root_cause": "An inefficient calculation was repeatedly executed for identical requests.",
+    "resolution": [
+      "Cached repeated calculation results",
+      "Optimized the hot code path",
+      "Added CPU saturation alerts"
+    ],
+    "keywords": ["cpu", "high load", "performance", "response time"]
+  },
+  {
+    "id": "INC-005",
+    "title": "Upstream request timeout",
+    "service": "payment-service",
+    "category": "Request timeout",
+    "symptoms": [
+      "HTTP client timeout errors",
+      "Upstream dependency latency increased",
+      "A portion of requests returned gateway timeout"
+    ],
+    "root_cause": "The upstream dependency became saturated and responded beyond the configured client timeout.",
+    "resolution": [
+      "Reduced upstream load",
+      "Added bounded retries for safe operations",
+      "Added dependency latency monitoring"
+    ],
+    "keywords": ["timeout", "request", "upstream", "gateway", "latency"]
+  },
+  {
+    "id": "INC-006",
+    "title": "Service process stopped unexpectedly",
+    "service": "inventory-service",
+    "category": "Service availability",
+    "symptoms": [
+      "Service health check failed",
+      "Process was not running",
+      "Requests returned service unavailable"
+    ],
+    "root_cause": "The process terminated after an invalid runtime configuration was deployed.",
+    "resolution": [
+      "Rolled back the invalid configuration",
+      "Restarted the service process",
+      "Added configuration validation before deployment"
+    ],
+    "keywords": ["service down", "process stopped", "crash", "unavailable", "health check"]
+  }
+]

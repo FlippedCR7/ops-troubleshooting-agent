@@ -1,0 +1,20 @@
+{
+  "order-service": {
+    "cpu_usage": 35,
+    "memory_usage": 92,
+    "status": "running",
+    "response_time_ms": 1850
+  },
+  "payment-service": {
+    "cpu_usage": 28,
+    "memory_usage": 46,
+    "status": "running",
+    "response_time_ms": 180
+  },
+  "user-service": {
+    "cpu_usage": 82,
+    "memory_usage": 68,
+    "status": "running",
+    "response_time_ms": 920
+  }
+}

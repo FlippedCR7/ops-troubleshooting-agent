@@ -1,0 +1,9 @@
+langchain-core
+langchain-deepseek
+langgraph
+python-dotenv
+pytest
+fastapi
+uvicorn
+httpx
+gradio

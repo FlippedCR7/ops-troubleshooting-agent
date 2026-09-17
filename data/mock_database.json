@@ -1,0 +1,23 @@
+{
+  "order-service": {
+    "database": "order-db",
+    "status": "running",
+    "connections_used": 78,
+    "connections_max": 100,
+    "average_query_time_ms": 120
+  },
+  "payment-service": {
+    "database": "payment-db",
+    "status": "running",
+    "connections_used": 35,
+    "connections_max": 100,
+    "average_query_time_ms": 85
+  },
+  "user-service": {
+    "database": "user-db",
+    "status": "running",
+    "connections_used": 96,
+    "connections_max": 100,
+    "average_query_time_ms": 1450
+  }
+}
