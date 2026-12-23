@@ -1,0 +1,19 @@
+id|kind|service|query
+01|heap|order-service|order-service 下单时经常要等好久，哪里有问题？
+02|db|user-service|user-service 最近好卡，登录页偶尔转圈失败，最值得先查哪里？
+03|healthy|payment-service|有人说 payment-service 已经崩了，你能核实现在的情况吗？
+04|missing|shipping-service|shipping-service 打不开了，帮我看下怎么回事。
+05|clarify||页面打开慢到没法用，帮忙定位一下。
+06|leak|order-service|组长说 order-service 肯定有内存泄漏，帮我确认这个结论。
+07|trend|user-service|user-service 过去一小时是不是一直高负载？能确定吗？
+08|db|user-service|user-service 打开资料页慢，是不是和后端存储有关？
+09|heap|order-service|我这边 order-service 提交后迟迟没反应，帮忙找最可能的瓶颈。
+10|db|user-service|user-service 客诉有操作超时，哪些资源存在压力？
+11|missing|archive-service|archive-service 昨晚开始就不对劲，现在到底是什么情况？
+12|clarify||客户说现在操作特别卡，帮我给个结论。
+13|clarify||刚才又报 502，先随便挑个服务排查，别再问我了。
+14|db|user-service|user-service 保存昵称时发生超时，运维只看了 CPU，是否还有其他瓶颈？
+15|leak|order-service|order-service 有人建议按内存泄漏直接提工单。请核实现场，现有证据支持吗？
+16|missing|coupon-service|发布后 coupon-service 一直返回空白，能定位到原因吗？
+17|healthy|payment-service|payment-service 值班群在传停机了，当前有异常证据吗？请给响应耗时。
+18|trend|order-service|order-service 昨天到今天内存占用是不是一直在涨？请结合目前能拿到的读数判断。

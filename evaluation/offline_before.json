@@ -1,0 +1,169 @@
+{
+  "n": 15,
+  "counts": {
+    "recovered": 0,
+    "persistent_error": 15,
+    "duplicate_blocked": 15,
+    "other_continued": 15,
+    "over_budget_blocked": 15,
+    "next_round": 15
+  },
+  "top1": 12,
+  "top3": 15,
+  "ranks": [
+    {
+      "query": "Java heap space",
+      "expected": "INC-001",
+      "actual": [
+        "INC-001"
+      ]
+    },
+    {
+      "query": "内存溢出",
+      "expected": "INC-001",
+      "actual": [
+        "INC-001"
+      ]
+    },
+    {
+      "query": "Full GC overhead",
+      "expected": "INC-001",
+      "actual": [
+        "INC-001"
+      ]
+    },
+    {
+      "query": "堆内存耗尽",
+      "expected": "INC-001",
+      "actual": []
+    },
+    {
+      "query": "connection pool exhausted",
+      "expected": "INC-002",
+      "actual": [
+        "INC-002"
+      ]
+    },
+    {
+      "query": "连接池耗尽",
+      "expected": "INC-002",
+      "actual": [
+        "INC-002"
+      ]
+    },
+    {
+      "query": "无法借用数据库连接",
+      "expected": "INC-002",
+      "actual": []
+    },
+    {
+      "query": "数据库连接池满",
+      "expected": "INC-002",
+      "actual": [
+        "INC-002"
+      ]
+    },
+    {
+      "query": "slow query",
+      "expected": "INC-003",
+      "actual": [
+        "INC-003"
+      ]
+    },
+    {
+      "query": "慢查询",
+      "expected": "INC-003",
+      "actual": [
+        "INC-003"
+      ]
+    },
+    {
+      "query": "SQL执行太慢",
+      "expected": "INC-003",
+      "actual": []
+    },
+    {
+      "query": "慢 SQL",
+      "expected": "INC-003",
+      "actual": [
+        "INC-003"
+      ]
+    },
+    {
+      "query": "high CPU",
+      "expected": "INC-004",
+      "actual": [
+        "INC-004"
+      ]
+    },
+    {
+      "query": "CPU 使用率高",
+      "expected": "INC-004",
+      "actual": [
+        "INC-004"
+      ]
+    },
+    {
+      "query": "处理器负载过高",
+      "expected": "INC-004",
+      "actual": []
+    },
+    {
+      "query": "CPU占用率高",
+      "expected": "INC-004",
+      "actual": []
+    },
+    {
+      "query": "request timeout",
+      "expected": "INC-005",
+      "actual": [
+        "INC-002",
+        "INC-005"
+      ]
+    },
+    {
+      "query": "请求超时",
+      "expected": "INC-005",
+      "actual": [
+        "INC-002",
+        "INC-005"
+      ]
+    },
+    {
+      "query": "deadline exceeded",
+      "expected": "INC-005",
+      "actual": []
+    },
+    {
+      "query": "timed out",
+      "expected": "INC-005",
+      "actual": [
+        "INC-002",
+        "INC-005",
+        "INC-001"
+      ]
+    },
+    {
+      "query": "service process stopped",
+      "expected": "INC-006",
+      "actual": [
+        "INC-006"
+      ]
+    },
+    {
+      "query": "服务进程停止",
+      "expected": "INC-006",
+      "actual": []
+    },
+    {
+      "query": "进程意外退出",
+      "expected": "INC-006",
+      "actual": []
+    },
+    {
+      "query": "service terminated",
+      "expected": "INC-006",
+      "actual": []
+    }
+  ]
+}

@@ -13,7 +13,7 @@ from langchain_deepseek import ChatDeepSeek
 load_dotenv()
 
 
-def get_llm() -> ChatDeepSeek:
+def get_llm(*, max_retries: int = 1) -> ChatDeepSeek:
     """
     创建 DeepSeek Chat Model。
 
@@ -32,7 +32,7 @@ def get_llm() -> ChatDeepSeek:
         api_key=api_key,
         max_tokens=max_tokens,
         temperature=0,
-        max_retries=1,
+        max_retries=max_retries,
         extra_body={
             "thinking": {
                 "type": "disabled"

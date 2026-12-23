@@ -1,0 +1,169 @@
+[
+  {
+    "expected": "INC-001",
+    "query": "堆内存分配失败",
+    "old": [],
+    "new": []
+  },
+  {
+    "expected": "INC-001",
+    "query": "JVM out of memory after a batch",
+    "old": [
+      "INC-001",
+      "INC-002",
+      "INC-005"
+    ],
+    "new": [
+      "INC-001",
+      "INC-002",
+      "INC-005"
+    ]
+  },
+  {
+    "expected": "INC-001",
+    "query": "GC overhead limit exceeded",
+    "old": [
+      "INC-001"
+    ],
+    "new": [
+      "INC-001"
+    ]
+  },
+  {
+    "expected": "INC-002",
+    "query": "连接池已满，订单写入失败",
+    "old": [
+      "INC-002"
+    ],
+    "new": [
+      "INC-002"
+    ]
+  },
+  {
+    "expected": "INC-002",
+    "query": "HikariPool no free connections",
+    "old": [],
+    "new": []
+  },
+  {
+    "expected": "INC-002",
+    "query": "checkout failed: connection pool is full",
+    "old": [
+      "INC-002",
+      "INC-006"
+    ],
+    "new": [
+      "INC-002",
+      "INC-006"
+    ]
+  },
+  {
+    "expected": "INC-003",
+    "query": "查询数据库执行耗时很长",
+    "old": [],
+    "new": []
+  },
+  {
+    "expected": "INC-003",
+    "query": "payment-db slow SQL detected",
+    "old": [
+      "INC-003"
+    ],
+    "new": [
+      "INC-003"
+    ]
+  },
+  {
+    "expected": "INC-003",
+    "query": "SQL 执行缓慢且锁冲突",
+    "old": [
+      "INC-003"
+    ],
+    "new": [
+      "INC-003"
+    ]
+  },
+  {
+    "expected": "INC-004",
+    "query": "一个核跑满，CPU 负载很高",
+    "old": [
+      "INC-004"
+    ],
+    "new": [
+      "INC-004"
+    ]
+  },
+  {
+    "expected": "INC-004",
+    "query": "处理器负载过高引发接口卡顿",
+    "old": [],
+    "new": [
+      "INC-004"
+    ]
+  },
+  {
+    "expected": "INC-004",
+    "query": "high cpu on user-service",
+    "old": [
+      "INC-004"
+    ],
+    "new": [
+      "INC-004"
+    ]
+  },
+  {
+    "expected": "INC-005",
+    "query": "调用下游接口超时一次",
+    "old": [
+      "INC-002",
+      "INC-005"
+    ],
+    "new": [
+      "INC-005",
+      "INC-002"
+    ]
+  },
+  {
+    "expected": "INC-005",
+    "query": "RPC deadline exceeded on checkout",
+    "old": [],
+    "new": [
+      "INC-005",
+      "INC-002"
+    ]
+  },
+  {
+    "expected": "INC-005",
+    "query": "upstream took longer than the deadline",
+    "old": [
+      "INC-005"
+    ],
+    "new": [
+      "INC-005"
+    ]
+  },
+  {
+    "expected": "INC-006",
+    "query": "服务不可用，探针失败",
+    "old": [],
+    "new": [
+      "INC-006"
+    ]
+  },
+  {
+    "expected": "INC-006",
+    "query": "服务主进程已停止",
+    "old": [],
+    "new": []
+  },
+  {
+    "expected": "INC-006",
+    "query": "process stopped after rollout",
+    "old": [
+      "INC-006"
+    ],
+    "new": [
+      "INC-006"
+    ]
+  }
+]

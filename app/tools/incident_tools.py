@@ -13,8 +13,12 @@ CONCEPT_ALIASES = {
         "outofmemoryerror",
         "out of memory",
         "java heap space",
-        "内存溢出",
+        "内存溢出", "堆内存耗尽", "内存不足",
         "oom",
+    ],
+    "service_down": [
+        "service down", "process stopped", "服务进程停止",
+        "进程意外退出", "服务宕机", "服务不可用",
     ],
     "full_gc": [
         "full gc overhead",
@@ -24,13 +28,13 @@ CONCEPT_ALIASES = {
     "db_connection_pool": [
         "connection pool exhausted",
         "connection pool",
-        "连接池耗尽",
+        "连接池耗尽", "无法借用数据库连接",
         "连接池",
     ],
     "slow_query": [
         "slow query",
         "slow sql",
-        "慢查询",
+        "慢查询", "sql执行太慢", "sql 执行缓慢",
         "慢 sql",
     ],
     "high_cpu": [
@@ -38,13 +42,13 @@ CONCEPT_ALIASES = {
         "high cpu",
         "cpu high",
         "cpu 使用率高",
-        "cpu高",
+        "cpu高", "cpu占用率高", "处理器负载过高",
     ],
     "timeout": [
         "request timeout",
         "timed out",
         "timeout",
-        "超时",
+        "超时", "deadline exceeded",
     ],
 }
 
@@ -74,7 +78,11 @@ def normalize_concepts(text: str) -> set[str]:
     return {
         concept
         for concept, aliases in CONCEPT_ALIASES.items()
-        if any(alias in normalized_text for alias in aliases)
+        if any(
+            (re.search(r"(?<![a-z0-9])oom(?![a-z0-9])", normalized_text)
+             if alias == "oom" else alias in normalized_text)
+            for alias in aliases
+        )
     }
 
 
@@ -121,6 +129,9 @@ def search_incident_cases(query: str) -> dict:
 
         matched_keywords = sorted(matched_concepts) + sorted(matched_terms)
 
+        # Prefer the main incident topic over an incidental symptom.
+        topic = normalize_concepts(case["title"] + " " + case["category"])
+        topic_bonus = 2 * len(matched_concepts & topic)
         matches.append(
             {
                 "id": case["id"],
@@ -129,7 +140,7 @@ def search_incident_cases(query: str) -> dict:
                 "category": case["category"],
                 "root_cause": case["root_cause"],
                 "resolution": case["resolution"],
-                "score": len(matched_concepts) * 10 + len(matched_terms),
+                "score": len(matched_concepts) * 10 + len(matched_terms) + topic_bonus,
                 "matched_keywords": matched_keywords,
             }
         )

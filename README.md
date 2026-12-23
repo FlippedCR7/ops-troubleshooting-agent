@@ -1,5 +1,7 @@
 # 智能运维故障排查 Agent
 
+[12 道提示词对照题与 6 道新题复核](evaluation/OPEN.md) · [Agent 评测总览、异常循环与历史轨迹回放](evaluation/FINAL.md) · [工具超时恢复、检索和真实模型评测](evaluation/README.md)
+
 一个基于 LangGraph、DeepSeek Tool Calling、FastAPI 和 Gradio 构建的智能运维故障排查作品集项目。
 
 用户输入故障描述后，LLM 会根据当前证据动态选择系统指标、日志、数据库和历史事故工具进行多轮调查，自主决定继续或结束，最后输出包含直接证据、可能根因、置信度与待确认信息的诊断报告。
@@ -17,6 +19,8 @@
 ![诊断报告、处理建议与 Agent Tool Trace](docs/demo-result.png)
 
 ## 项目亮点
+
+- **排查预算**：默认提示词要求在第 4 次模型回复时收尾。程序在连续 2 轮无新证据或达到 6 轮工具调用后停止自动排查。
 
 - **LangGraph 动态 Agent Loop**：由模型根据每轮 Observation 决定下一步工具或结束调查，而不是执行固定工作流。
 - **Tool Budget**：每轮最多实际执行 2 个新的已知工具，减少一次性全量扫描。
@@ -78,6 +82,7 @@ flowchart LR
 - LLM 读取完整消息轨迹，决定下一步调用什么工具或生成最终报告。
 - Python 执行工具，并负责预算、去重、异常降级以及每个 Tool Call 的 `ToolMessage` 回传。
 - `MAX_TOOLS_PER_ROUND = 2`：单轮最多执行两个新的已知工具。
+- 连续两轮没有新证据或达到六轮工具调用时停止调查并返回原因。
 - `recursion_limit = 20`：Graph 运行的安全上限，不代表 Agent 必须运行 20 轮。
 - 当最新 `AIMessage` 不再包含 `tool_calls` 时，条件路由进入 `END`。
 
@@ -104,7 +109,7 @@ flowchart LR
 
 ### Duplicate Protection
 
-工具名称与经过稳定序列化的参数共同构成唯一 key。相同 `tool + args` 只会被实际尝试一次；后续重复请求返回 `reason = "duplicate tool call"`，同时继续满足每个 Tool Call 都有对应 `ToolMessage` 的协议要求。
+工具名称与经过稳定序列化的参数共同构成唯一 key。相同 `tool + args` 只接受一次模型请求。对系统状态、CPU、内存、日志、数据库五种只读操作的 TimeoutError，每轮共允许一次额外底层重试（最多 3 次底层执行）；后续重复请求返回 `reason = "duplicate tool call"`，同时继续满足每个 Tool Call 都有对应 `ToolMessage` 的协议要求。
 
 已知工具只要实际尝试过，无论成功还是抛出异常，其 key 都会写入 `executed_tool_keys`。未知工具沿用独立的错误返回逻辑，不计为已执行的已知工具。
 
@@ -171,7 +176,7 @@ flowchart LR
 - `慢查询` / `slow query` → `slow_query`
 - `CPU高` / `high CPU` → `high_cpu`
 
-每个 canonical concept 命中计 10 分，有区分度的 fallback term 命中计 1 分。`full`、`high`、`service` 等低价值通用词不会作为 fallback term，因此 `Full GC` 不会仅因单词 `full` 误匹配 `full table scan`。
+每个 canonical concept 命中计 10 分，标题或类别匹配该概念额外加 2 分，有区分度的 fallback term 命中计 1 分。`full`、`high`、`service` 等低价值通用词不会作为 fallback term，因此 `Full GC` 不会仅因单词 `full` 误匹配 `full table scan`。
 
 返回结果包含 `score` 和 `matched_keywords`，便于调用者理解召回原因。当前实现不是 Embedding、Vector Search 或向量数据库。
 
@@ -338,7 +343,7 @@ python -m pytest -q
 当前基线结果：
 
 ```text
-33 passed
+60 passed
 ```
 
 测试通过 `pytest` 与 `unittest.mock` 隔离真实 LLM 和网络，不调用 DeepSeek，也不消耗 LLM Token。主要覆盖：
@@ -379,7 +384,7 @@ python -m pytest -q
 │   ├── main.py               # FastAPI 应用入口
 │   └── ui.py                 # Gradio Demo，通过 HTTP 调 FastAPI
 ├── data/                     # mock 数据与 6 个模拟历史事故
-├── tests/                    # 33 个确定性自动化测试
+├── tests/                    # 63 个确定性自动化测试
 ├── scripts/
 │   └── manual_tool_call_demo.py # 手动 DeepSeek Tool Call 实验
 ├── .env.example
@@ -433,7 +438,7 @@ python -m pytest -q
 
 - 接入 Prometheus、Loki、Kubernetes 等生产系统的只读数据源。
 - 引入结构化 Evidence Object，增强证据来源、时间点与推断关系的可追踪性。
-- 建立 Agent Evaluation 数据集和可重复的路径、结论、Grounding 评估。
+- 扩展独立评测集，验证不同故障和数据下的结论与工具证据是否一致。
 - 增加 Streaming Tool Trace，让 API/UI 展示实时调查进度。
 - 使用 LangGraph Checkpointer 持久化诊断会话。
 - 远期可根据明确的职责边界评估 Multi-Agent，而非作为当前 V1 的必要复杂度。

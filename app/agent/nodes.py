@@ -2,7 +2,7 @@
 
 import json
 
-from langchain_core.messages import ToolMessage
+from langchain_core.messages import AIMessage, ToolMessage
 
 from app.agent.state import AgentState
 from app.services.llm_client import get_llm
@@ -10,6 +10,13 @@ from app.tools.tool_registry import TOOLS, TOOL_MAP
 
 
 MAX_TOOLS_PER_ROUND = 2
+MAX_STALLED_ROUNDS = 2
+MAX_TOOL_ROUNDS = 6
+# Only idempotent reads, at most one additional physical attempt per round.
+RETRYABLE_READS = frozenset({
+    "get_service_status", "get_cpu_usage", "get_memory_usage",
+    "query_logs", "query_database_status",
+})
 
 _llm_with_tools = None
 
@@ -33,6 +40,15 @@ def make_tool_key(tool_name: str, tool_args: dict) -> str:
 
 def agent_node(state: AgentState) -> dict:
     """调用 LLM，让 Agent 决定调用工具或输出最终答案。"""
+    # Stop before invoking the model again. Every pending tool call already has a reply.
+    reason = None
+    if state.get("stalled_rounds", 0) >= MAX_STALLED_ROUNDS:
+        reason = "连续两轮没有取得新证据"
+    elif state.get("tool_rounds", 0) >= MAX_TOOL_ROUNDS:
+        reason = "已达到本次排查的工具轮数上限"
+    if reason:
+        notice = f"{reason}，已停止自动排查。当前无法给出完整诊断，请核对服务名、监控接口或缩小排查范围。"
+        return {"messages": [AIMessage(content=notice)]}
     print("\n========== agent_node ==========")
     llm_with_tools = get_llm_with_tools()
     response = llm_with_tools.invoke(state["messages"])
@@ -56,6 +72,8 @@ def tools_node(state: AgentState) -> dict:
     executed_tool_keys = set(state["executed_tool_keys"])
     tool_messages = []
     executed_this_round = 0
+    retry_used = False
+    has_evidence = False
 
     for tool_call in tool_calls:
         tool_name = tool_call["name"]
@@ -68,8 +86,8 @@ def tools_node(state: AgentState) -> dict:
                 "status": "not_executed",
                 "reason": "duplicate tool call",
                 "message": (
-                    "该工具及相同参数已经获得过有效结果，"
-                    "请基于已有证据继续判断。"
+                    "该工具及相同参数已尝试过，"
+                    "请查看此前结果，失败不能作为有效读数。"
                 ),
             }
             print(f"\n跳过重复工具：{tool_name}")
@@ -98,7 +116,13 @@ def tools_node(state: AgentState) -> dict:
                 executed_this_round += 1
 
                 try:
-                    result = tool.invoke(tool_args)
+                    try:
+                        result = tool.invoke(tool_args)
+                    except TimeoutError:
+                        if retry_used or tool_name not in RETRYABLE_READS:
+                            raise
+                        retry_used = True
+                        result = tool.invoke(tool_args)
                 except Exception as error:
                     result = {
                         "status": "error",
@@ -111,6 +135,13 @@ def tools_node(state: AgentState) -> dict:
             print(f"参数：{tool_args}")
             print(f"结果：{result}")
 
+        if (
+            isinstance(result, dict) and result and "error" not in result
+            and result.get("status") not in ("error", "not_executed")
+            and not (tool_name == "search_incident_cases" and not result.get("cases"))
+        ):
+            has_evidence = True
+
         tool_messages.append(
             ToolMessage(
                 content=json.dumps(result, ensure_ascii=False),
@@ -121,4 +152,6 @@ def tools_node(state: AgentState) -> dict:
     return {
         "messages": tool_messages,
         "executed_tool_keys": executed_tool_keys,
+        "tool_rounds": state.get("tool_rounds", 0) + 1,
+        "stalled_rounds": 0 if has_evidence else state.get("stalled_rounds", 0) + 1,
     }

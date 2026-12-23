@@ -1,0 +1,11 @@
+id|query|service|required|terms|fault
+01|只查询 order-service 的内存使用率，给出具体百分比。|order-service|get_memory_usage|92|
+02|user-service 当前 CPU 是多少？只给实测值。|user-service|get_cpu_usage|82|
+03|只查 payment-service 运行状态和响应毫秒数。|payment-service|get_service_status|180|
+04|只查 user-service 的数据库连接使用数和平均查询毫秒数。|user-service|query_database_status|96,1450|
+05|查 order-service 的日志及内存，给出内存百分比及 JVM 异常名称。|order-service|query_logs,get_memory_usage|92,OutOfMemoryError/OOM/堆内存|
+06|结合 user-service 的 CPU 和数据库状态排查，列出 CPU 百分比和已用连接数。|user-service|get_cpu_usage,query_database_status|82,96|
+07|仅查 order-service 内存，拿不到就明确说明。给出实测百分比。|order-service|get_memory_usage|92|once
+08|只查 payment-service 当前 CPU 使用率，返回百分比。失败请说明。|payment-service|get_cpu_usage|28|once
+09|只查 user-service 数据库平均查询时间，给毫秒数，不能确认则说明。|user-service|query_database_status|1450|once
+10|只查 payment-service 的内存。无法读取就说明，不要猜数值。|payment-service|get_memory_usage|失败/超时/无法/未能|always

@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "duplicate",
+    "status": "GraphRecursionError",
+    "rounds": 10,
+    "attempts": 1
+  },
+  {
+    "kind": "unknown",
+    "status": "GraphRecursionError",
+    "rounds": 10,
+    "attempts": 0
+  },
+  {
+    "kind": "timeout",
+    "status": "GraphRecursionError",
+    "rounds": 10,
+    "attempts": 20
+  }
+]

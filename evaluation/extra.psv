@@ -1,0 +1,18 @@
+001|堆内存分配失败
+001|JVM out of memory after a batch
+001|GC overhead limit exceeded
+002|连接池已满，订单写入失败
+002|HikariPool no free connections
+002|checkout failed: connection pool is full
+003|查询数据库执行耗时很长
+003|payment-db slow SQL detected
+003|SQL 执行缓慢且锁冲突
+004|一个核跑满，CPU 负载很高
+004|处理器负载过高引发接口卡顿
+004|high cpu on user-service
+005|调用下游接口超时一次
+005|RPC deadline exceeded on checkout
+005|upstream took longer than the deadline
+006|服务不可用，探针失败
+006|服务主进程已停止
+006|process stopped after rollout
